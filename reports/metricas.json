@@ -1,0 +1,427 @@
+{
+  "dados": {
+    "arquivo": "data/raw/movies.csv",
+    "resumo": {
+      "registros": 2000,
+      "colunas": 13,
+      "preditores": 10,
+      "alvos": 3,
+      "nulos": 0,
+      "duplicados": 0,
+      "filmes_sem_rotulo": 844,
+      "filmes_multirrotulo": 312,
+      "rotulos_por_filme": 0.746,
+      "taxa_action": 0.279,
+      "taxa_comedy": 0.267,
+      "taxa_romance": 0.2
+    },
+    "preditores": [
+      "duration_minutes",
+      "cast_count",
+      "has_superstars",
+      "explosions_count",
+      "music_style",
+      "director_fame",
+      "dialogue_density",
+      "has_romantic_scene",
+      "humor_level",
+      "violence_level"
+    ],
+    "alvos": [
+      "is_action",
+      "is_comedy",
+      "is_romance"
+    ],
+    "combinacoes": [
+      {
+        "combinacao": "nenhum",
+        "registros": 844,
+        "proporcao": 0.422
+      },
+      {
+        "combinacao": "action",
+        "registros": 323,
+        "proporcao": 0.1615
+      },
+      {
+        "combinacao": "comedy",
+        "registros": 304,
+        "proporcao": 0.152
+      },
+      {
+        "combinacao": "romance",
+        "registros": 217,
+        "proporcao": 0.1085
+      },
+      {
+        "combinacao": "action+comedy",
+        "registros": 129,
+        "proporcao": 0.0645
+      },
+      {
+        "combinacao": "action+romance",
+        "registros": 82,
+        "proporcao": 0.041
+      },
+      {
+        "combinacao": "comedy+romance",
+        "registros": 77,
+        "proporcao": 0.0385
+      },
+      {
+        "combinacao": "action+comedy+romance",
+        "registros": 24,
+        "proporcao": 0.012
+      }
+    ],
+    "cardinalidade": [
+      {
+        "rotulos_por_filme": 0,
+        "registros": 844,
+        "proporcao": 0.422
+      },
+      {
+        "rotulos_por_filme": 1,
+        "registros": 844,
+        "proporcao": 0.422
+      },
+      {
+        "rotulos_por_filme": 2,
+        "registros": 288,
+        "proporcao": 0.144
+      },
+      {
+        "rotulos_por_filme": 3,
+        "registros": 24,
+        "proporcao": 0.012
+      }
+    ],
+    "regras_de_fronteira": {
+      "is_action": {
+        "variavel": "violence_level",
+        "corte_minimo_positivo": 7.01,
+        "positivos_abaixo_do_corte": 0,
+        "negativos_no_mesmo_lado": 61,
+        "regra": "violence_level >= 7.01"
+      },
+      "is_comedy": {
+        "variavel": "humor_level",
+        "corte_minimo_positivo": 7.01,
+        "positivos_abaixo_do_corte": 0,
+        "negativos_no_mesmo_lado": 67,
+        "regra": "humor_level >= 7.01"
+      },
+      "is_romance": {
+        "variavel": "has_romantic_scene & dialogue_density",
+        "corte_minimo_positivo": 3.01,
+        "positivos_sem_cena_romantica": 0,
+        "negativos_no_mesmo_lado": 83,
+        "regra": "has_romantic_scene == 1 e dialogue_density >= 3.01"
+      }
+    }
+  },
+  "modelo": {
+    "algoritmo": "CatBoostClassifier",
+    "loss_function": "MultiLogloss",
+    "resultado": {
+      "depth": 6,
+      "learning_rate": 0.08,
+      "iterations": 300,
+      "l2_leaf_reg": 3.0,
+      "boosting_type": "Plain",
+      "limiar": 0.5,
+      "subset_accuracy": 0.88,
+      "hamming_loss": 0.04,
+      "f1_micro": 0.9240506329113924,
+      "f1_macro": 0.9208193126226348,
+      "precisao_micro": 0.874251497005988,
+      "revocacao_micro": 0.9798657718120806,
+      "precisao_macro": 0.87186304566049,
+      "revocacao_macro": 0.9757876887889901,
+      "roc_auc_macro": 0.9791209879615836,
+      "pr_auc_macro": 0.9031428911541468,
+      "cardinalidade_real": 0.745,
+      "cardinalidade_prevista": 0.835,
+      "taxa_sem_rotulo_real": 0.4225,
+      "taxa_sem_rotulo_prevista": 0.37
+    },
+    "busca_cv": {
+      "parametros_vencedores": {
+        "depth": 6,
+        "learning_rate": 0.08,
+        "iterations": 300,
+        "l2_leaf_reg": 3.0,
+        "boosting_type": "Plain"
+      },
+      "f1_macro_cv": 0.9241791485712847,
+      "desvio_f1_macro_cv": 0.005047101357715866,
+      "candidatos_avaliados": 4,
+      "folds": 3,
+      "semente": 42
+    }
+  },
+  "avaliacao_teste": {
+    "metricas": {
+      "limiar": 0.5,
+      "subset_accuracy": 0.88,
+      "hamming_loss": 0.04,
+      "f1_micro": 0.9240506329113924,
+      "f1_macro": 0.9208193126226348,
+      "precisao_micro": 0.874251497005988,
+      "revocacao_micro": 0.9798657718120806,
+      "precisao_macro": 0.87186304566049,
+      "revocacao_macro": 0.9757876887889901,
+      "roc_auc_macro": 0.9791209879615836,
+      "pr_auc_macro": 0.9031428911541468,
+      "cardinalidade_real": 0.745,
+      "cardinalidade_prevista": 0.835,
+      "taxa_sem_rotulo_real": 0.4225,
+      "taxa_sem_rotulo_prevista": 0.37
+    },
+    "metricas_por_rotulo": [
+      {
+        "alvo": "is_action",
+        "suporte": 112,
+        "previstos": 124,
+        "tn": 276,
+        "fp": 12,
+        "fn": 0,
+        "tp": 112,
+        "precisao": 0.9032258064516129,
+        "revocacao": 1.0,
+        "f1": 0.9491525423728813,
+        "especificidade": 0.9583333333333334,
+        "acuracia": 0.97,
+        "roc_auc": 0.9803757440476191,
+        "pr_auc": 0.9160421833343214
+      },
+      {
+        "alvo": "is_comedy",
+        "suporte": 107,
+        "previstos": 123,
+        "tn": 276,
+        "fp": 17,
+        "fn": 1,
+        "tp": 106,
+        "precisao": 0.8617886178861789,
+        "revocacao": 0.9906542056074766,
+        "f1": 0.9217391304347826,
+        "especificidade": 0.9419795221843004,
+        "acuracia": 0.955,
+        "roc_auc": 0.9742591942840738,
+        "pr_auc": 0.8914561452700686
+      },
+      {
+        "alvo": "is_romance",
+        "suporte": 79,
+        "previstos": 87,
+        "tn": 308,
+        "fp": 13,
+        "fn": 5,
+        "tp": 74,
+        "precisao": 0.8505747126436781,
+        "revocacao": 0.9367088607594937,
+        "f1": 0.891566265060241,
+        "especificidade": 0.9595015576323987,
+        "acuracia": 0.955,
+        "roc_auc": 0.982728025553058,
+        "pr_auc": 0.9019303448580506
+      }
+    ],
+    "baseline_zeros": {
+      "limiar": 0.5,
+      "subset_accuracy": 0.4225,
+      "hamming_loss": 0.24833333333333332,
+      "f1_micro": 0.0,
+      "f1_macro": 0.0,
+      "precisao_micro": 0.0,
+      "revocacao_micro": 0.0,
+      "precisao_macro": 0.0,
+      "revocacao_macro": 0.0,
+      "roc_auc_macro": 0.5,
+      "pr_auc_macro": 0.24833333333333338,
+      "cardinalidade_real": 0.745,
+      "cardinalidade_prevista": 0.0,
+      "taxa_sem_rotulo_real": 0.4225,
+      "taxa_sem_rotulo_prevista": 1.0
+    },
+    "baseline_regras": {
+      "violencia_min": 7.01,
+      "humor_min": 7.02,
+      "dialogo_min": 3.01,
+      "metricas": {
+        "limiar": 0.5,
+        "subset_accuracy": 0.895,
+        "hamming_loss": 0.035,
+        "f1_micro": 0.9339622641509434,
+        "f1_macro": 0.9329690759945398,
+        "precisao_micro": 0.878698224852071,
+        "revocacao_micro": 0.9966442953020134,
+        "precisao_macro": 0.8770177919170496,
+        "revocacao_macro": 0.9968847352024922,
+        "roc_auc_macro": 0.9756568068299551,
+        "pr_auc_macro": 0.8751664255061892,
+        "cardinalidade_real": 0.745,
+        "cardinalidade_prevista": 0.845,
+        "taxa_sem_rotulo_real": 0.4225,
+        "taxa_sem_rotulo_prevista": 0.3675
+      },
+      "metricas_por_rotulo": [
+        {
+          "alvo": "is_action",
+          "suporte": 112,
+          "previstos": 123,
+          "tn": 277,
+          "fp": 11,
+          "fn": 0,
+          "tp": 112,
+          "precisao": 0.9105691056910569,
+          "revocacao": 1.0,
+          "f1": 0.9531914893617021,
+          "especificidade": 0.9618055555555556,
+          "acuracia": 0.9725,
+          "roc_auc": 0.9809027777777778,
+          "pr_auc": 0.9105691056910569
+        },
+        {
+          "alvo": "is_comedy",
+          "suporte": 107,
+          "previstos": 123,
+          "tn": 276,
+          "fp": 17,
+          "fn": 1,
+          "tp": 106,
+          "precisao": 0.8617886178861789,
+          "revocacao": 0.9906542056074766,
+          "f1": 0.9217391304347826,
+          "especificidade": 0.9419795221843004,
+          "acuracia": 0.955,
+          "roc_auc": 0.9663168638958884,
+          "pr_auc": 0.8562345186535977
+        },
+        {
+          "alvo": "is_romance",
+          "suporte": 79,
+          "previstos": 92,
+          "tn": 308,
+          "fp": 13,
+          "fn": 0,
+          "tp": 79,
+          "precisao": 0.8586956521739131,
+          "revocacao": 1.0,
+          "f1": 0.9239766081871346,
+          "especificidade": 0.9595015576323987,
+          "acuracia": 0.9675,
+          "roc_auc": 0.9797507788161993,
+          "pr_auc": 0.8586956521739131
+        }
+      ]
+    },
+    "melhor_limiar_macro_f1_diagnostico": {
+      "limiar": 0.22,
+      "macro_f1": 0.9316227603315994,
+      "micro_f1": 0.9324960753532182,
+      "subset_accuracy": 0.8925,
+      "hamming_loss": 0.035833333333333335,
+      "macro_precisao": 0.8745700255039016,
+      "macro_revocacao": 0.9968847352024922
+    }
+  },
+  "importancias": {
+    "catboost": {
+      "violence_level": 0.26207066341641094,
+      "humor_level": 0.2506987958765142,
+      "dialogue_density": 0.13960164734451125,
+      "has_romantic_scene": 0.13460795506303122,
+      "director_fame": 0.05823301360035428,
+      "music_style": 0.046829884389871373,
+      "duration_minutes": 0.03944432718242357,
+      "cast_count": 0.032396418994130996,
+      "explosions_count": 0.022140492505509052,
+      "has_superstars": 0.01397680162724311
+    },
+    "permutacao": [
+      {
+        "variavel": "violence_level",
+        "macro_f1": 0.21953819439534739,
+        "desvio": 0.009508905773088673,
+        "is_action": 0.6639086422280274,
+        "is_comedy": 0.0,
+        "is_romance": -0.005294059041984855
+      },
+      {
+        "variavel": "humor_level",
+        "macro_f1": 0.21562711368978027,
+        "desvio": 0.00435140342642585,
+        "is_action": 0.004479335225819092,
+        "is_comedy": 0.648747718423994,
+        "is_romance": -0.006345712580471985
+      },
+      {
+        "variavel": "has_romantic_scene",
+        "macro_f1": 0.15305690859387175,
+        "desvio": 0.012781078154541577,
+        "is_action": 0.0,
+        "is_comedy": 0.0,
+        "is_romance": 0.45917072578161566
+      },
+      {
+        "variavel": "dialogue_density",
+        "macro_f1": 0.15012890032444584,
+        "desvio": 0.01232794637693552,
+        "is_action": 0.0008943382618102902,
+        "is_comedy": -0.0013354251396480166,
+        "is_romance": 0.45082778785117555
+      },
+      {
+        "variavel": "explosions_count",
+        "macro_f1": 0.006092841246882652,
+        "desvio": 0.0018373637883393073,
+        "is_action": 0.0,
+        "is_comedy": 0.0033844119050068233,
+        "is_romance": 0.014894111835641311
+      },
+      {
+        "variavel": "cast_count",
+        "macro_f1": 0.002689847121431499,
+        "desvio": 0.0023507596925102137,
+        "is_action": 0.009891326716815852,
+        "is_comedy": 0.0018834250996772272,
+        "is_romance": -0.003705210452198404
+      },
+      {
+        "variavel": "music_style",
+        "macro_f1": 0.0018023312763247646,
+        "desvio": 0.0022073959872274122,
+        "is_action": 0.0,
+        "is_comedy": 0.0,
+        "is_romance": 0.005406993828974471
+      },
+      {
+        "variavel": "has_superstars",
+        "macro_f1": 0.00045321551129202665,
+        "desvio": 0.001667120392754819,
+        "is_action": 0.0,
+        "is_comedy": 0.0,
+        "is_romance": 0.0013596465338763686
+      },
+      {
+        "variavel": "director_fame",
+        "macro_f1": 0.0003641200120114041,
+        "desvio": 0.002387088997304267,
+        "is_action": 0.007177637844785245,
+        "is_comedy": 0.0037668501993544544,
+        "is_romance": -0.009852128008105244
+      },
+      {
+        "variavel": "duration_minutes",
+        "macro_f1": -0.0013764026812235653,
+        "desvio": 0.001753417354437458,
+        "is_action": -0.0016155787955283163,
+        "is_comedy": 0.0009417125498386136,
+        "is_romance": -0.003455341797980638
+      }
+    ]
+  },
+  "nota": "Dataset sintético de 2.000 filmes com 3 rótulos multirrótulo, regras de limiar quase determinísticas e ruído aleatório de rótulo. Os números descrevem esta base e não devem ser generalizados para catálogo real. O limiar 0,5 foi mantido; o melhor limiar por F1 macro é diagnóstico."
+}
